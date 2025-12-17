@@ -155,3 +155,12 @@ input[type='number'] {
     width: 300px;
   }
 }
+.category {
+  background-color: #6c63ff;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
