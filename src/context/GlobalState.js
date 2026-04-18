@@ -3,7 +3,8 @@ import AppReducer from './AppReducer';
 
 // Initial state
 const initialState = {
-  transactions: []
+  transactions: [],
+  defaultCurrency: 'USD'
 }
 
 // Create context
@@ -22,16 +23,29 @@ export const GlobalProvider = ({ children }) => {
   }
 
   function addTransaction(transaction) {
+    const transactionWithCurrency = {
+      ...transaction,
+      currency: transaction.currency || state.defaultCurrency
+    };
     dispatch({
       type: 'ADD_TRANSACTION',
-      payload: transaction
+      payload: transactionWithCurrency
+    });
+  }
+
+  function setDefaultCurrency(currencyCode) {
+    dispatch({
+      type: 'SET_DEFAULT_CURRENCY',
+      payload: currencyCode
     });
   }
 
   return (<GlobalContext.Provider value={{
     transactions: state.transactions,
+    defaultCurrency: state.defaultCurrency,
     deleteTransaction,
-    addTransaction
+    addTransaction,
+    setDefaultCurrency
   }}>
     {children}
   </GlobalContext.Provider>);
