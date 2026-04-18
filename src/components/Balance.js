@@ -1,33 +1,86 @@
 import React, { useContext } from 'react';
 import { GlobalContext } from '../context/GlobalState';
-
-//Money formatter function
-function moneyFormatter(num) {
-  let p = num.toFixed(2).split('.');
-  return (
-    '$ ' + (p[0].split('')[0]=== '-' ? '-' : '') +
-    p[0]
-      .split('')
-      .reverse()
-      .reduce(function (acc, num, i, orig) {
-        return num === '-' ? acc : num + (i && !(i % 3) ? ',' : '') + acc;
-      }, '') +
-    '.' +
-    p[1]
-  );
-}
+import { 
+  moneyFormatter, 
+  groupTransactionsByCurrency, 
+  calculateTotal,
+  calculateTotalInBaseCurrency,
+  currencies
+} from '../utils/currency';
 
 export const Balance = () => {
-  const { transactions } = useContext(GlobalContext);
+  const { transactions, baseCurrency, setBaseCurrency } = useContext(GlobalContext);
 
-  const amounts = transactions.map(transaction => transaction.amount);
+  const groupedByCurrency = groupTransactionsByCurrency(transactions);
+  const currencyCodes = Object.keys(groupedByCurrency);
 
-  const total = amounts.reduce((acc, item) => (acc += item), 0);
+  if (currencyCodes.length === 0) {
+    return (
+      <>
+        <div className="base-currency-selector">
+          <label htmlFor="baseCurrency">显示总额货币:</label>
+          <select 
+            id="baseCurrency"
+            value={baseCurrency} 
+            onChange={(e) => setBaseCurrency(e.target.value)}
+            className="currency-select"
+          >
+            {currencies.map(c => (
+              <option key={c.code} value={c.code}>
+                {c.symbol} {c.code}
+              </option>
+            ))}
+          </select>
+        </div>
+        <h4>Your Balance</h4>
+        <h1>{moneyFormatter(0, baseCurrency)}</h1>
+      </>
+    );
+  }
+
+  const totalInBase = calculateTotalInBaseCurrency(transactions, baseCurrency);
 
   return (
     <>
-      <h4>Your Balance</h4>
-    <h1>{moneyFormatter(total)}</h1>
+      <div className="base-currency-selector">
+        <label htmlFor="baseCurrency">显示总额货币:</label>
+        <select 
+          id="baseCurrency"
+          value={baseCurrency} 
+          onChange={(e) => setBaseCurrency(e.target.value)}
+          className="currency-select"
+        >
+          {currencies.map(c => (
+            <option key={c.code} value={c.code}>
+              {c.symbol} {c.code}
+            </option>
+          ))}
+        </select>
+      </div>
+      
+      <h4>Your Total Balance</h4>
+      <h1 className={totalInBase < 0 ? 'minus' : 'plus'}>
+        {moneyFormatter(totalInBase, baseCurrency)}
+      </h1>
+      
+      {currencyCodes.length > 1 && (
+        <>
+          <h5 className="detail-label">按货币明细:</h5>
+          <div className="multi-currency-balance">
+            {currencyCodes.map(currency => {
+              const total = calculateTotal(groupedByCurrency[currency]);
+              return (
+                <div key={currency} className="currency-balance-item">
+                  <span className="currency-code-label">{currency}:</span>
+                  <span className={total < 0 ? 'minus' : 'plus'}>
+                    {moneyFormatter(total, currency)}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
     </>
-  )
+  );
 }

@@ -150,8 +150,201 @@ input[type='number'] {
   opacity: 1;
 }
 
+/* Multi-currency styles */
+.currency-settings {
+  background-color: #fff;
+  box-shadow: var(--box-shadow);
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 4px;
+}
+
+.currency-settings label {
+  margin: 0 10px 0 0;
+  font-weight: bold;
+}
+
+.currency-select {
+  border: 1px solid #dedede;
+  border-radius: 2px;
+  font-size: 14px;
+  padding: 8px 10px;
+  min-width: 180px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.currency-select:focus {
+  outline: none;
+  border-color: #9c88ff;
+}
+
+.amount-input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.currency-select-inline {
+  border: 1px solid #dedede;
+  border-radius: 2px;
+  font-size: 16px;
+  padding: 10px;
+  min-width: 60px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.currency-select-inline:focus {
+  outline: none;
+  border-color: #9c88ff;
+}
+
+.multi-currency-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.multi-currency-balance h2 {
+  margin: 5px 0;
+  font-size: 1.8em;
+}
+
+.multi-currency-balance .minus {
+  color: #c0392b;
+}
+
+.multi-currency-balance .plus {
+  color: #2ecc71;
+}
+
+.multi-currency-inc-exp {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.currency-group {
+  background-color: #f9f9f9;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.currency-label {
+  margin: 0 0 10px 0;
+  color: #555;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.currency-group .inc-exp-container {
+  margin: 10px 0 0 0;
+  padding: 15px;
+  box-shadow: none;
+}
+
+.currency-code {
+  color: #888;
+  font-size: 0.8em;
+  margin-left: 5px;
+}
+
+.base-currency-selector {
+  background-color: #fff;
+  box-shadow: var(--box-shadow);
+  padding: 12px 15px;
+  margin: 10px 0 20px 0;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.base-currency-selector label {
+  margin: 0;
+  font-weight: bold;
+  font-size: 14px;
+  color: #555;
+}
+
+.base-currency-selector .currency-select {
+  padding: 6px 10px;
+  min-width: 120px;
+  font-size: 13px;
+}
+
+.total-summary {
+  background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+  border: 1px solid #e0e4ff;
+}
+
+.total-summary h4 {
+  color: #666;
+  font-size: 13px;
+}
+
+.detail-label {
+  margin: 20px 0 10px 0;
+  color: #666;
+  font-size: 14px;
+  font-weight: bold;
+  padding-left: 5px;
+  border-left: 3px solid #9c88ff;
+}
+
+.currency-balance-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: #fff;
+  box-shadow: var(--box-shadow);
+  border-radius: 4px;
+}
+
+.currency-code-label {
+  font-weight: bold;
+  color: #555;
+  font-size: 14px;
+}
+
+.currency-balance-item .plus {
+  color: #2ecc71;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.currency-balance-item .minus {
+  color: #c0392b;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.multi-currency-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+h1.plus {
+  color: #2ecc71;
+}
+
+h1.minus {
+  color: #c0392b;
+}
+
 @media (max-width: 320px) {
   .container {
     width: 300px;
+  }
+  
+  .amount-input-group {
+    flex-direction: column;
+  }
+  
+  .currency-select-inline {
+    width: 100%;
   }
 }

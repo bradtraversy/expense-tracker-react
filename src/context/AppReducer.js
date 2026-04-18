@@ -10,6 +10,11 @@ export default (state, action) => {
         ...state,
         transactions: [action.payload, ...state.transactions]
       }
+    case 'SET_BASE_CURRENCY':
+      return {
+        ...state,
+        baseCurrency: action.payload
+      }
     default:
       return state;
   }
