@@ -1,33 +1,49 @@
 import React, { useContext } from 'react';
 import { GlobalContext } from '../context/GlobalState';
-
-//Money formatter function
-function moneyFormatter(num) {
-  let p = num.toFixed(2).split('.');
-  return (
-    '$ ' + (p[0].split('')[0]=== '-' ? '-' : '') +
-    p[0]
-      .split('')
-      .reverse()
-      .reduce(function (acc, num, i, orig) {
-        return num === '-' ? acc : num + (i && !(i % 3) ? ',' : '') + acc;
-      }, '') +
-    '.' +
-    p[1]
-  );
-}
+import { moneyFormatter, groupTransactionsByCurrency } from '../utils/currency';
 
 export const Balance = () => {
   const { transactions } = useContext(GlobalContext);
 
-  const amounts = transactions.map(transaction => transaction.amount);
+  const groupedByCurrency = groupTransactionsByCurrency(transactions);
+  const currencyCodes = Object.keys(groupedByCurrency);
 
-  const total = amounts.reduce((acc, item) => (acc += item), 0);
+  if (currencyCodes.length === 0) {
+    return (
+      <>
+        <h4>Your Balance</h4>
+        <h1>$ 0.00</h1>
+      </>
+    );
+  }
+
+  if (currencyCodes.length === 1) {
+    const currency = currencyCodes[0];
+    const amounts = groupedByCurrency[currency].map(t => t.amount);
+    const total = amounts.reduce((acc, item) => (acc += item), 0);
+    
+    return (
+      <>
+        <h4>Your Balance</h4>
+        <h1>{moneyFormatter(total, currency)}</h1>
+      </>
+    );
+  }
 
   return (
     <>
       <h4>Your Balance</h4>
-    <h1>{moneyFormatter(total)}</h1>
+      <div className="multi-currency-balance">
+        {currencyCodes.map(currency => {
+          const amounts = groupedByCurrency[currency].map(t => t.amount);
+          const total = amounts.reduce((acc, item) => (acc += item), 0);
+          return (
+            <h2 key={currency} className={total < 0 ? 'minus' : 'plus'}>
+              {moneyFormatter(total, currency)}
+            </h2>
+          );
+        })}
+      </div>
     </>
-  )
+  );
 }
