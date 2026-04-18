@@ -7,7 +7,7 @@ export const AddTransaction = () => {
   const [amount, setAmount] = useState(0);
   const [currency, setCurrency] = useState('USD');
 
-  const { addTransaction, defaultCurrency, setDefaultCurrency } = useContext(GlobalContext);
+  const { addTransaction } = useContext(GlobalContext);
 
   const onSubmit = e => {
     e.preventDefault();
@@ -27,25 +27,6 @@ export const AddTransaction = () => {
   return (
     <>
       <h3>Add new transaction</h3>
-      
-      <div className="currency-settings">
-        <label htmlFor="defaultCurrency">Default Currency:</label>
-        <select 
-          id="defaultCurrency"
-          value={defaultCurrency} 
-          onChange={(e) => {
-            setDefaultCurrency(e.target.value);
-            setCurrency(e.target.value);
-          }}
-          className="currency-select"
-        >
-          {currencies.map(c => (
-            <option key={c.code} value={c.code}>
-              {c.symbol} {c.code} - {c.name}
-            </option>
-          ))}
-        </select>
-      </div>
 
       <form onSubmit={onSubmit}>
         <div className="form-control">
