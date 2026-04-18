@@ -11,6 +11,19 @@ export const currencies = [
   { code: 'HKD', symbol: 'HK$', name: 'Hong Kong Dollar' },
 ];
 
+export const exchangeRates = {
+  USD: 1.00,
+  CNY: 7.25,
+  EUR: 0.92,
+  GBP: 0.79,
+  JPY: 155.00,
+  KRW: 1350.00,
+  AUD: 1.55,
+  CAD: 1.38,
+  CHF: 0.88,
+  HKD: 7.80,
+};
+
 export const getCurrencySymbol = (code) => {
   const currency = currencies.find(c => c.code === code);
   return currency ? currency.symbol : '$';
@@ -46,4 +59,90 @@ export const groupTransactionsByCurrency = (transactions) => {
     groups[currency].push(transaction);
     return groups;
   }, {});
+};
+
+export const calculateTotal = (transactions) => {
+  return transactions
+    .map(t => t.amount)
+    .reduce((acc, item) => acc + item, 0);
+};
+
+export const calculateIncome = (transactions) => {
+  return transactions
+    .map(t => t.amount)
+    .filter(amount => amount > 0)
+    .reduce((acc, item) => acc + item, 0);
+};
+
+export const calculateExpense = (transactions) => {
+  return Math.abs(
+    transactions
+      .map(t => t.amount)
+      .filter(amount => amount < 0)
+      .reduce((acc, item) => acc + item, 0)
+  );
+};
+
+export const convertCurrency = (amount, fromCurrency, toCurrency) => {
+  const fromRate = exchangeRates[fromCurrency] || 1;
+  const toRate = exchangeRates[toCurrency] || 1;
+  const amountInUSD = amount / fromRate;
+  return amountInUSD * toRate;
+};
+
+export const calculateTotalInBaseCurrency = (transactions, baseCurrency) => {
+  return transactions.reduce((total, transaction) => {
+    const currency = transaction.currency || 'USD';
+    const convertedAmount = convertCurrency(transaction.amount, currency, baseCurrency);
+    return total + convertedAmount;
+  }, 0);
+};
+
+export const calculateIncomeInBaseCurrency = (transactions, baseCurrency) => {
+  return transactions
+    .filter(t => t.amount > 0)
+    .reduce((total, transaction) => {
+      const currency = transaction.currency || 'USD';
+      const convertedAmount = convertCurrency(transaction.amount, currency, baseCurrency);
+      return total + convertedAmount;
+    }, 0);
+};
+
+export const calculateExpenseInBaseCurrency = (transactions, baseCurrency) => {
+  return Math.abs(
+    transactions
+      .filter(t => t.amount < 0)
+      .reduce((total, transaction) => {
+        const currency = transaction.currency || 'USD';
+        const convertedAmount = convertCurrency(transaction.amount, currency, baseCurrency);
+        return total + convertedAmount;
+      }, 0)
+  );
+};
+
+export const getCurrencySummary = (transactions, baseCurrency) => {
+  const grouped = groupTransactionsByCurrency(transactions);
+  const summary = {};
+  
+  Object.keys(grouped).forEach(currency => {
+    const trans = grouped[currency];
+    summary[currency] = {
+      total: calculateTotal(trans),
+      income: calculateIncome(trans),
+      expense: calculateExpense(trans),
+      count: trans.length
+    };
+  });
+
+  const totalInBase = calculateTotalInBaseCurrency(transactions, baseCurrency);
+  const incomeInBase = calculateIncomeInBaseCurrency(transactions, baseCurrency);
+  const expenseInBase = calculateExpenseInBaseCurrency(transactions, baseCurrency);
+
+  return {
+    byCurrency: summary,
+    totalInBaseCurrency: totalInBase,
+    incomeInBaseCurrency: incomeInBase,
+    expenseInBaseCurrency: expenseInBase,
+    baseCurrency
+  };
 };
