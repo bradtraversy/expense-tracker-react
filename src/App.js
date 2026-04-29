@@ -4,6 +4,7 @@ import { Balance } from './components/Balance';
 import { IncomeExpenses } from './components/IncomeExpenses';
 import { TransactionList } from './components/TransactionList';
 import { AddTransaction } from './components/AddTransaction';
+import { MonthlyStats } from './components/MonthlyStats';
 
 import { GlobalProvider } from './context/GlobalState';
 
@@ -14,6 +15,7 @@ function App() {
     <GlobalProvider>
       <Header />
       <div className="container">
+        <MonthlyStats />
         <Balance />
         <IncomeExpenses />
         <TransactionList />
