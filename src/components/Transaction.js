@@ -1,7 +1,6 @@
 import React, {useContext} from 'react';
 import { GlobalContext } from '../context/GlobalState';
 
-//Money formatter function
 function moneyFormatter(num) {
   let p = num.toFixed(2).split('.');
   return (
@@ -17,6 +16,12 @@ function moneyFormatter(num) {
   );
 }
 
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const date = new Date(dateStr);
+  return `${date.getMonth() + 1}/${date.getDate()}`;
+}
+
 export const Transaction = ({ transaction }) => {
   const { deleteTransaction } = useContext(GlobalContext);
 
@@ -24,7 +29,19 @@ export const Transaction = ({ transaction }) => {
 
   return (
     <li className={transaction.amount < 0 ? 'minus' : 'plus'}>
-      {transaction.text} <span>{sign}{moneyFormatter(transaction.amount)}</span><button onClick={() => deleteTransaction(transaction.id)} className="delete-btn">x</button>
+      <div className="transaction-info">
+        <span className="transaction-text">{transaction.text}</span>
+        <span className="transaction-meta">
+          <span className="transaction-category">{transaction.category || '其他'}</span>
+          {transaction.date && (
+            <span className="transaction-date">{formatDate(transaction.date)}</span>
+          )}
+        </span>
+      </div>
+      <span className="transaction-amount">
+        {sign}{moneyFormatter(Math.abs(transaction.amount))}
+      </span>
+      <button onClick={() => deleteTransaction(transaction.id)} className="delete-btn">x</button>
     </li>
   )
 }

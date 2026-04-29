@@ -155,3 +155,207 @@ input[type='number'] {
     width: 300px;
   }
 }
+
+select {
+  border: 1px solid #dedede;
+  border-radius: 2px;
+  display: block;
+  font-size: 16px;
+  padding: 10px;
+  width: 100%;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+input[type='date'] {
+  border: 1px solid #dedede;
+  border-radius: 2px;
+  display: block;
+  font-size: 16px;
+  padding: 10px;
+  width: 100%;
+}
+
+.list li {
+  background-color: #fff;
+  box-shadow: var(--box-shadow);
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.transaction-text {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.transaction-meta {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: #777;
+}
+
+.transaction-category {
+  background-color: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.transaction-amount {
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.monthly-stats-container {
+  background-color: #fff;
+  box-shadow: var(--box-shadow);
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 4px;
+}
+
+.month-selector {
+  margin-bottom: 20px;
+}
+
+.month-selector label {
+  display: inline-block;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.month-selector select {
+  display: inline-block;
+  width: auto;
+  min-width: 150px;
+}
+
+.stats-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  flex: 1;
+  text-align: center;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.stat-card h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.stat-card.income {
+  background-color: rgba(46, 204, 113, 0.1);
+  border-left: 3px solid #2ecc71;
+}
+
+.stat-card.expense {
+  background-color: rgba(192, 57, 43, 0.1);
+  border-left: 3px solid #c0392b;
+}
+
+.stat-card.balance {
+  background-color: rgba(156, 136, 255, 0.1);
+  border-left: 3px solid #9c88ff;
+}
+
+.category-stats {
+  margin-top: 20px;
+}
+
+.category-stats h4 {
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.category-name {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.category-amount {
+  font-size: 14px;
+  color: #666;
+}
+
+.progress-bar-container {
+  position: relative;
+  height: 20px;
+  background-color: #f0f0f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+}
+
+.no-data {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 20px;
+}
+
+.transaction-count {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
