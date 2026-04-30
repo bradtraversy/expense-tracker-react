@@ -2,12 +2,10 @@
 
 > A simple expense tracker built with React Hooks and Context API
 
-![App Screenshot](https://i.imgur.com/your-screenshot.png)
-
 ## Features
 
 - Add income and expense transactions
-- Real-time balance calculation
+- Real-time balance calculation  
 - Transaction history with delete functionality
 - 🌙 Dark / ☀️ Light mode toggle with localStorage persistence
 
@@ -26,17 +24,23 @@
 
 ### Installation
 
+Clone the repo
 ```bash
-# Clone the repo
 git clone https://github.com/bradtraversy/expense-tracker-react.git
+```
 
-# Go into the folder
+Go into the folder
+```bash
 cd expense-tracker-react
+```
 
-# Install dependencies
+Install dependencies
+```bash
 npm install
+```
 
-# Start the app
+Start the app
+```bash
 npm start
 ```
 
